@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>أوراق عمل - الصف السادس | الوحدة السابعة: الأفعال الناسخة (كان وأخواتها)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f0f5 0%, #d9e2ec 100%);
+            font-family: 'Segoe UI', 'Tahoma', 'Cairo', 'Roboto', 'Amiri', system-ui, sans-serif;
+            padding: 40px 20px;
+            color: #1e2a3e;
+        }
+
+        /* ورقة العمل الرئيسية */
+        .worksheet-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* رأس الورقة */
+        .worksheet-header {
+            background: linear-gradient(135deg, #1f5e3a, #2c7a4b);
+            padding: 30px 35px 25px 35px;
+            color: white;
+            border-bottom: 6px solid #f9c74f;
+        }
+
+        .school-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+        }
+
+        .school-name {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .academic-year {
+            font-weight: 400;
+            font-size: 0.85rem;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 15px 0 8px 0;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .main-title h1 {
+            font-size: 2rem;
+            background: rgba(255,248,205,0.2);
+            display: inline-block;
+            padding: 0 12px;
+            border-radius: 60px;
+        }
+
+        .unit-badge {
+            background-color: #f9c74f;
+            color: #1f5e3a;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .student-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            margin-top: 20px;
+            background: rgba(255,255,255,0.1);
+            padding: 12px 18px;
+            border-radius: 28px;
+            font-weight: 500;
+        }
+
+        .student-info div {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .student-info span:first-child {
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .info-line {
+            border-bottom: 1.5px dashed #ffecb3;
+            min-width: 150px;
+            display: inline-block;
+            margin-right: 5px;
+            color: #fff7e8;
+        }
+
+        /* محتوى الورقة */
+        .worksheet-content {
+            padding: 35px 40px 50px 40px;
+        }
+
+        /* أهداف وتذكير */
+        .learning-box {
+            background: #fef9e6;
+            border-right: 8px solid #f9c74f;
+            padding: 18px 25px;
+            border-radius: 24px;
+            margin-bottom: 35px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.03);
+        }
+
+        .learning-box h3 {
+            color: #b4602e;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grammar-table {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            overflow-x: auto;
+            margin: 20px 0 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .grammar-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .grammar-table th {
+            background: #2c7a4b;
+            color: white;
+            padding: 12px 10px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .grammar-table td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            vertical-align: top;
+            background-color: #fefcf5;
+        }
+
+        .grammar-table tr:first-child td {
+            background-color: #f1f8e9;
+        }
+
+        .example-ar {
+            color: #1f5e3a;
+            font-weight: 500;
+        }
+
+        /* التمارين */
+        .exercise {
+            background: #ffffff;
+            border-radius: 28px;
+            margin-bottom: 38px;
+            padding: 20px 28px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9edf2;
+            transition: 0.1s;
+        }
+
+        .exercise-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: #edf4f0;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 40px;
+            margin-bottom: 22px;
+            color: #1f5e3a;
+            border-right: 4px solid #f9c74f;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            margin: 18px 0 12px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 100px;
+            border-bottom: 2px dotted #2c7a4b;
+            margin: 0 5px;
+            text-indent: 0;
+            background: #f9fafb;
+            padding: 0 8px;
+        }
+
+        .choice-group {
+            margin: 12px 0 15px 25px;
+        }
+
+        .choice-item {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .choice-item label {
+            font-weight: normal;
+        }
+
+        hr.dashed {
+            border: none;
+            border-top: 1px dashed #cfdfd4;
+            margin: 18px 0;
+        }
+
+        .answer-line {
+            border-bottom: 1.5px solid #bcd0c4;
+            min-width: 200px;
+            display: inline-block;
+            margin: 0 8px;
+            width: 70%;
+        }
+
+        .inline-blank {
+            border-bottom: 2px dotted #1f5e3a;
+            min-width: 90px;
+            display: inline-block;
+            margin: 0 6px;
+        }
+
+        .sentence-list {
+            list-style: none;
+            padding-right: 15px;
+        }
+
+        .sentence-list li {
+            margin: 18px 0;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .icon-star {
+            color: #f9c74f;
+            font-weight: bold;
+        }
+
+        .btn-print {
+            background: #1f5e3a;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: bold;
+            margin: 10px 40px 35px auto;
+            width: fit-content;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-print:hover {
+            background: #144f2f;
+            transform: scale(1.02);
+        }
+
+        footer {
+            background: #f8fafc;
+            padding: 18px 40px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            color: #5a6e7c;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .worksheet-container {
+                box-shadow: none;
+                border-radius: 0;
+                margin: 0;
+                max-width: 100%;
+            }
+            .btn-print {
+                display: none;
+            }
+            .student-info .info-line {
+                border-bottom: 1px solid black;
+                color: black;
+            }
+            .grammar-table th {
+                background: #ccc;
+                color: black;
+            }
+            .exercise {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .worksheet-header {
+                background: #1f5e3a;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .worksheet-content {
+                padding: 20px 18px;
+            }
+            .exercise-title {
+                font-size: 1.3rem;
+            }
+            .main-title h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .custom-checkbox {
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="worksheet-container">
+    <div class="worksheet-header">
+        <div class="school-title">
+            <div class="school-name">📚 مدرسة التميز الأساسية - قاعة النور</div>
+            <div class="academic-year">العام الدراسي 1446هـ - 2025م</div>
+        </div>
+        <div class="main-title">
+            <h1>أوراق عمل الصف السادس</h1>
+            <div class="unit-badge">⭐ الوحدة السابعة: قواعد لغتي الجميلة ⭐</div>
+        </div>
+        <div class="student-info">
+            <div><span>اسم الطالب/الطالبة :</span> <span class="info-line"> _________________________ </span></div>
+            <div><span>تاريخ :</span> <span class="info-line"> _____ / _____ / 1446 </span></div>
+            <div><span>رقم الحصة :</span> <span class="info-line"> ________ </span></div>
+        </div>
+    </div>
+
+    <div class="worksheet-content">
+        <!-- ملخص الدرس: الأفعال الناسخة -->
+        <div class="learning-box">
+            <h3>🌟 أهداف الوحدة السابعة (الأفعال الناسخة "كان وأخواتها")</h3>
+            <p>✦ أستطيع أن أتعرف الأفعال الناسخة ومعانيها.<br>
+            ✦ أستطيع استخدام (كان، أصبح، ليس، ما زال، صار) في جمل مفيدة.<br>
+            ✦ أفرق بين الجملة الاسمية والفعلية بعد دخول الناسخ.<br>
+            ✦ أكتب جملاً صحيحة باستخدام كان وأخواتها مع إعرابها ببساطة.</p>
+            <div class="grammar-table">
+                <table>
+                    <thead>
+                        <tr><th>الفعل الناسخ</th><th>معناه</th><th>مثال من الوحدة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>كانَ</td><td>يدل على الثبوت في الزمن الماضي</td><td class="example-ar">كانَ الجوُّ معتدلاً</td></tr>
+                        <tr><td>أصْبَحَ</td><td>يدل على التحول صباحاً / صيرورة</td><td class="example-ar">أصبحَ الحقلُ أخضرَ</td></tr>
+                        <tr><td>لَيْسَ</td><td>النفي المطلق</td><td class="example-ar">ليسَ الكسلُ محموداً</td></tr>
+                        <tr><td>ما زالَ</td><td>الاستمرار والدوام</td><td class="example-ar">ما زالَ الأملُ كبيراً</td></tr>
+                        <tr><td>صارَ</td><td>التحول والتغير</td><td class="example-ar">صارَ الماءُ دافئاً</td></tr>
+                    </tbody>
+                </table>
+                <p style="padding:10px 15px; font-size:0.85rem; background:#fef1cf;">📘 * ترفع الاسم (المبتدأ) وتنصب الخبر ، مثال: كانَ (فعل ناسخ) + الطالبُ (اسم كان مرفوع) + مجتهداً (خبر كان منصوب). </p>
+            </div>
+        </div>
+
+        <!-- التمرين الأول: أكمل الفراغ -->
+        <div class="exercise">
+            <div class="exercise-title">📝 تمرين (1) : أكمل الفراغ بالأفعال الناسخة المناسبة</div>
+            <div class="question-text">إختر من بين : (كانَ ، أصبحتْ ، ليسَ ، ما زالَ ، صارَ) و ضعها في الفراغ:</div>
+            <ul class="sentence-list">
+                <li>١. السماءُ __________ صافيةً في الصباح الباكر. </li>
+                <li>٢. بعد المطر الغزير __________تِ الأرضُ خضراءَ جميلةً.</li>
+                <li>٣. __________ المؤمنُ كذاباً أبداً. (باستخدام نفي)</li>
+                <li>٤. الجدُّ __________ مريضاً منذ أسبوع، لكنه الآن أفضل. (بمعنى الاستمرار)</li>
+                <li>٥. مع تقدم التكنولوجيا __________ الهاتفُ أداةً أساسيةً في حياتنا.</li>
+            </ul>
+            <div class="answer-line" style="width:100%; margin-top:6px; margin-bottom:5px;"></div>
+            <p style="color:#537a6b; font-size:0.8rem;">✔️ ج ـ ضع إجاباتك على السطور أعلاه بوضوح</p>
+        </div>
+
+        <!-- التمرين الثاني: تحويل الجمل الاسمية إلى فعلية باستخدام كان أو أصبح -->
+        <div class="exercise">
+            <div class="exercise-title">✍️ تمرين (2) : حول الجمل الاسمية إلى جمل فعلية (كان وأخواتها)</div>
+            <div class="question-text">حوّل كما في المثال: <strong>المثال: الجوُّ دافئٌ → كانَ الجوُّ دافئاً</strong></div>
+            <ul class="sentence-list">
+                <li>⭐ الحديقةُ نضرةٌ (باستخدام "أصبحتْ") : <span class="inline-blank" style="width: 250px;"></span></li>
+                <li>⭐ الطالبانِ مجتهدانِ (باستخدام "ما زال") : <span class="inline-blank" style="width: 250px;"></span></li>
+                <li>⭐ الأمطارُ غزيرةٌ (باستخدام "صارَتْ") : <span class="inline-blank" style="width: 250px;"></span></li>
+                <li>⭐ الكتابُ ممتعٌ (باستخدام "ليس") : <span class="inline-blank" style="width: 250px;"></span></li>
+            </ul>
+            <hr class="dashed">
+            <div class="question-text">✨ تحدّ صغير: أنهِ الجملة التالية باستخدام الفعل الناسخ المناسب "كان - أصبح - ليس" </div>
+            <p>المعلمُ __________ warmly welcoming. (بالعربية: كان المعلمُ ...) :  <span class="inline-blank" style="width: 180px;"></span></p>
+        </div>
+
+        <!-- التمرين الثالث: اختيار الإجابة الصحيحة -->
+        <div class="exercise">
+            <div class="exercise-title">🔍 تمرين (3) : اختر الإجابة الصحيحة مما بين القوسين</div>
+            <div class="choice-group">
+                <div class="choice-item">١. الجملة التي استخدم فيها الفعل "أصبح" بشكل صحيح هي: <br>
+                    (أ) أصبحَ الجوُّ غائماً  (ب) أصبحَ السماءُ غائمةً  (ج) أصبحَ الأطفالُ سعيداً</div>
+                <div class="choice-item">٢. "ما زالَ أخي صادقاً" – ما نوع الفعل الناسخ هنا؟ <br>
+                    (أ) يفيد التحول   (ب) يفيد الاستمرار   (ج) يفيد النفي</div>
+                <div class="choice-item">٣. أي جملة تحتوي على فعل ناسخ صحيح مع خبر منصوب؟ <br>
+                    (أ) ليست السماءُ ملبدةً بالغيوم  (ب) ليسَ الطلابَ مجتهدين  (ج) كان المؤمنين صادقين</div>
+                <div class="choice-item">٤. "صار الليلُ حالكاً" – خبر "صار" هو: <br>
+                    (أ) الليلُ   (ب) حالكاً   (ج) صار</div>
+            </div>
+            <p style="margin-top: 10px;">ضع دائرة حول رمز الإجابة (أ, ب, ج) على الورقة 🔘</p>
+        </div>
+
+        <!-- التمرين الرابع: اكتب جملة فعلية باستخدام الكلمات المطلوبة -->
+        <div class="exercise">
+            <div class="exercise-title">📖 تمرين (4) : أنشئ جملة فعلية باستخدام كل فعل ناسخ</div>
+            <div class="question-text">اكتب جملة مفيدة تشتمل على الفعل الناسخ المطلوب، واسمه وخبره:</div>
+            <table style="width:100%; margin:15px 0; border-collapse: separate; border-spacing: 0 12px;">
+                <tr>
+                    <td style="background:#f3f9f5; padding:10px; border-radius: 20px;">1️⃣ (كان) : ________________________________________ </td>
+                </tr>
+                <tr>
+                    <td style="background:#f3f9f5; padding:10px; border-radius: 20px;">2️⃣ (ليس) : ________________________________________ </td>
+                </tr>
+                <tr>
+                    <td style="background:#f3f9f5; padding:10px; border-radius: 20px;">3️⃣ (ما زال) : _______________________________________ </td>
+                </tr>
+                <tr>
+                    <td style="background:#f3f9f5; padding:10px; border-radius: 20px;">4️⃣ (صار) : ________________________________________ </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- تمرين إضافي مميز: التمييز بين الناسخ والجملة -->
+        <div class="exercise">
+            <div class="exercise-title">🧠 تمرين (5) : استخرج الفعل الناسخ واسمه وخبره</div>
+            <div class="question-text">اقرأ الجمل التالية ثم املأ الجدول المرفق:</div>
+            <ul style="margin-right: 20px; margin-bottom: 16px;">
+                <li>• كانَ الوطنُ عزيزاً على قلوبنا.</li>
+                <li>• أصبحَ النهرُ نظيفاً بعد حملة التوعية.</li>
+                <li>• ليسَ الإهمالُ سبباً للنجاح.</li>
+            </ul>
+            <div class="grammar-table" style="margin-bottom: 12px;">
+                <table style="min-width: 300px;">
+                    <thead><tr><th>الفعل الناسخ</th><th>اسم الناسخ (مرفوع)</th><th>خبر الناسخ (منصوب)</th></tr></thead>
+                    <tbody>
+                        <tr><td>____________</td><td>____________</td><td>____________</td></tr>
+                        <tr><td>____________</td><td>____________</td><td>____________</td></tr>
+                        <tr><td>____________</td><td>____________</td><td>____________</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="question-text">💡 سؤال استنتاجي: لماذا سُميت "كان وأخواتها" بالأفعال الناسخة؟</div>
+            <div class="answer-line" style="width: 85%; margin-top: 10px;"></div>
+        </div>
+
+        <!-- نشاط إثرائي: وصل الجمل -->
+        <div class="exercise">
+            <div class="exercise-title">🔗 نشاط إثرائي (ربط الجملة بنوع الناسخ)</div>
+            <div class="question-text">صل كل جملة بالفعل الناسخ المناسب (ارسم خطاً أو اكتب الرقم):</div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px;">
+                <div style="background:#eef3ec; border-radius: 20px; padding:12px 20px; flex:1;">
+                    <p>❶ الجوُّ مازال بارداً ⛄</p>
+                    <p>❷ صار الجسرُ آمنًا بعد الترميم 🛠️</p>
+                    <p>❸ كان المسجدُ عامراً بالمصلين 🕌</p>
+                </div>
+                <div style="background:#fff0db; border-radius: 20px; padding:12px 20px; flex:1;">
+                    <p>أ) يفيد التحول</p>
+                    <p>ب) يفيد الاستمرار</p>
+                    <p>ج) يفيد الثبوت في الماضي</p>
+                </div>
+            </div>
+            <hr class="dashed">
+            <p>✏️ أنا أطابق: ❶ مع ( ..... )  , ❷ مع ( ..... ) , ❸ مع ( ..... )   </p>
+        </div>
+        
+        <!-- تقييم ذاتي وحافز -->
+        <div style="background: #DFF2EB; border-radius: 28px; padding: 18px 24px; margin-top: 30px;">
+            <h3 style="color: #1f5e3a; display: flex; align-items: center; gap: 10px;">🏆 تأملاتي بعد الحل</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between;">
+                <label>✅ استطعت تحديد الأفعال الناسخة بسهولة</label>
+                <label>✅ أعرف كيف أعرب جملة "كان" تقريباً</label>
+                <label>✅ أحتاج مراجعة خبر الناسخ</label>
+            </div>
+            <div style="margin-top: 15px;">
+                <span class="icon-star">⭐</span>  توقيع ولي الأمر / المعلم: ____________________
+            </div>
+        </div>
+
+        <!-- زر طباعة اختياري -->
+        <div style="display: flex; justify-content: left; margin-top: 30px;">
+            <button class="btn-print" onclick="window.print();">🖨️ طباعة أوراق العمل</button>
+        </div>
+    </div>
+
+    <footer>
+        أوراق عمل الصف السادس – الوحدة السابعة (قواعد النحو: كان وأخواتها) – تصميم تعليمي تفاعلي | مع خالص التمنيات بالتفوق 🌟
+    </footer>
+</div>
+
+<script>
+    // optional dynamic for better print handling 
+    (function() {
+        // يمكن إضافة أي تفاعلات خفيفة ، لكن الورقة تعمل للطباعة والاستخدام المباشر
+        console.log("أوراق عمل جاهزة - رحلة تعلم ممتعة!");
+    })();
+</script>
+</body>
+</html>

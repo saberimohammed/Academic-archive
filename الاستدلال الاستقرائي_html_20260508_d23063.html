@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>الدرس السادس: الاستدلال الاستقرائي - ملخص تفكير ناقد (ثالث متوسط)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b2b40 0%, #1a4a5f 100%);
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* البطاقة الرئيسية - تأثير زجاجي مع انيميشن */
+        .master-card {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(0px);
+            border-radius: 64px 32px 64px 32px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 215, 150, 0.3);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s;
+            animation: floatIn 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .master-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 40px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes floatIn {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* الرأس المتفائل */
+        .hero {
+            background: linear-gradient(120deg, #ffb347, #ff7e05);
+            padding: 28px 35px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "🔍📊";
+            font-size: 100px;
+            position: absolute;
+            left: 20px;
+            bottom: -20px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span {
+            background: #fff2df;
+            color: #c44f00;
+            padding: 0 12px;
+            border-radius: 60px;
+            font-size: 2rem;
+            display: inline-block;
+        }
+
+        .badge-lesson {
+            display: inline-block;
+            background: #2c3e2b;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 12px;
+            backdrop-filter: blur(4px);
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* المحتوى الرئيسي */
+        .content-inner {
+            padding: 30px 35px;
+            background: #fefaf5;
+        }
+
+        /* التعريف الحيوي */
+        .glass-def {
+            background: linear-gradient(115deg, #eef7ff, #ffffff);
+            border-right: 12px solid #ff914d;
+            border-radius: 48px;
+            padding: 20px 30px;
+            margin-bottom: 35px;
+            transition: all 0.2s;
+            box-shadow: 0 10px 18px rgba(0,0,0,0.05);
+        }
+
+        .glass-def p {
+            font-size: 1.2rem;
+            line-height: 1.65;
+            font-weight: 500;
+            color: #1f3b4a;
+        }
+
+        .term-highlight {
+            background: linear-gradient(120deg, #f9e0b0, #ffd966);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 800;
+            color: #7a3e0a;
+        }
+
+        /* شبكة الخطوات */
+        .steps-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .step-card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            border-radius: 38px;
+            padding: 20px 20px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid #ffe0b5;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-card:hover {
+            transform: scale(1.02) translateY(-8px);
+            background: #fffaf2;
+            border-color: #ffb347;
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            background: #ffedd5;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            text-align: center;
+            border-radius: 60px;
+            margin: 0 auto 15px;
+            transition: 0.2s;
+        }
+
+        .step-card h3 {
+            font-size: 1.5rem;
+            color: #bc6f1c;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            color: #2c5a6e;
+            font-weight: 500;
+        }
+
+        /* أنواع الاستقراء (مميزة) */
+        .types {
+            background: #fff2e6;
+            border-radius: 48px;
+            padding: 20px 28px;
+            margin: 20px 0 30px;
+            border-left: 8px solid #fc9e4f;
+        }
+
+        .types h3 {
+            font-size: 1.7rem;
+            color: #b65311;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .type-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .type-item {
+            background: white;
+            border-radius: 28px;
+            padding: 12px 20px;
+            flex: 1;
+            min-width: 180px;
+            transition: 0.2s;
+            border: 1px solid #ffcf9a;
+        }
+        .type-item strong {
+            color: #e67e22;
+            font-size: 1.2rem;
+        }
+
+        /* مثال كامل مع تأثيرات */
+        .example-box {
+            background: linear-gradient(125deg, #1f3f51, #0f2c3a);
+            border-radius: 48px;
+            padding: 25px 30px;
+            margin: 30px 0;
+            color: white;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+        .example-box h3 {
+            font-size: 1.7rem;
+            border-right: 5px solid #ffb347;
+            padding-right: 18px;
+            margin-bottom: 20px;
+        }
+        .inductive-example {
+            background: rgba(255,255,240,0.12);
+            border-radius: 34px;
+            padding: 18px;
+            font-size: 1.05rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .comparison {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .comp-card {
+            flex: 1;
+            background: #f1eee9;
+            border-radius: 32px;
+            padding: 18px;
+            color: #2f4858;
+        }
+        .comp-card h4 {
+            font-size: 1.3rem;
+            border-bottom: 2px dashed #ff914d;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .footer-note {
+            background: #dbedfa;
+            margin-top: 35px;
+            border-radius: 34px;
+            padding: 16px 25px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 700px) {
+            .content-inner {
+                padding: 20px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="master-card">
+    <div class="hero">
+        <h1>📊 الدرس السادس: <span>الاستدلال الاستقرائي</span></h1>
+        <div class="badge-lesson">🧠 التفكير الناقد · الصف الثالث المتوسط · ملخص احترافي</div>
+    </div>
+
+    <div class="content-inner">
+        <!-- التعريف الأساسي -->
+        <div class="glass-def">
+            <p>✨ <span class="term-highlight">الاستدلال الاستقرائي:</span> هو الانتقال من <strong>الجزئيات (الملاحظات الخاصة)</strong> إلى <strong>الكليات (قواعد عامة)</strong>، أي استخلاص حكم عام بناءً على تكرار حالات معينة. <br>
+            ⚡ <strong>خاصيته:</strong> النتيجة <strong>محتملة</strong> وليست يقينية، لكنها تزداد قوة بكثرة المشاهدات.</p>
+        </div>
+
+        <!-- خطوات الاستقراء -->
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-icon">🔎</div>
+                <h3>١. الملاحظة</h3>
+                <p>جمع حالات أو أمثلة جزئية دقيقة.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">📈</div>
+                <h3>٢. التكرار</h3>
+                <p>ملاحظة تكرار الخاصية في حالات متعددة.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">🧩</div>
+                <h3>٣. التعميم</h3>
+                <p>استنتاج قاعدة كلية تشمل كل أفراد الظاهرة.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">⚖️</div>
+                <h3>٤. الاحتمالية</h3>
+                <p>النتيجة قوية لكن تقبل النقض (ليست قطعية).</p>
+            </div>
+        </div>
+
+        <!-- أنواع الاستقراء -->
+        <div class="types">
+            <h3>📌 أنواع الاستدلال الاستقرائي</h3>
+            <div class="type-row">
+                <div class="type-item"><strong>🔹 استقراء تام:</strong> دراسة كل أفراد المجموعة → نتيجة يقينية (نادر التطبيق).</div>
+                <div class="type-item"><strong>🔸 استقراء ناقص:</strong> دراسة عينة ممثلة → تعميم احتمالي (الأكثر شيوعاً).</div>
+                <div class="type-item"><strong>🧪 استقراء علمي:</strong> قائم على التجربة والفرضيات والأسباب.</div>
+            </div>
+        </div>
+
+        <!-- مثال واقعي (حركي) -->
+        <div class="example-box">
+            <h3>🌍 مثال تطبيقي (من الحياة)</h3>
+            <div class="inductive-example">
+                <p>📌 <strong>الملاحظات الجزئية:</strong> <br>
+                - البجعة رقم ١ بيضاء. <br>
+                - البجعة رقم ٢ بيضاء. <br>
+                - البجعة رقم ٣ بيضاء. <br>
+                - بعد مراقبة ١٠٠ بجعة ... جميعها بيضاء.</p>
+                <p style="margin-top: 12px;">🔁 <strong>التعميم الاستقرائي:</strong> → "كل البجع أبيض اللون".</p>
+                <p>⚠️ لكن هذا الاحتمال قابل للنقض (اكتشاف بجعة سوداء في أستراليا). <br>
+                ➕ لذلك الاستقراء يعطي <strong>ترجيحاً</strong> وليس يقيناً مطلقاً كالاستنباط.</p>
+            </div>
+        </div>
+
+        <!-- مقارنة سريعة استقرائي / استنباطي (مراجعة ذهنية) -->
+        <div class="comparison">
+            <div class="comp-card">
+                <h4>🔄 الاستقرائي (Inductive)</h4>
+                <ul style="margin-right: 20px; margin-top: 10px;">
+                    <li>من الخاص ← العام</li>
+                    <li>النتيجة محتملة / ترجيح</li>
+                    <li>تستخدم في العلوم التجريبية</li>
+                    <li>مثال: كل المعادن تتمدد بالحرارة (بعد تجربة عدة معادن)</li>
+                </ul>
+            </div>
+            <div class="comp-card">
+                <h4>🎯 الاستنباطي (Deductive)</h4>
+                <ul style="margin-right: 20px; margin-top: 10px;">
+                    <li>من العام ← الخاص</li>
+                    <li>النتيجة يقينية (إذا صدقت المقدمات)</li>
+                    <li>تستخدم في الرياضيات والمنطق</li>
+                    <li>مثال: كل البشر فانون، أحمد بشر ← أحمد فانٍ</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- شروط قوة الاستقراء -->
+        <div class="footer-note">
+            💡 <strong>متانة الاستدلال الاستقرائي:</strong> كلما زاد عدد الحالات المشاهدة وتنوعت وزادت دقة الملاحظة، صار التعميم أقوى (أعلى احتمالاً للصدق).
+            <br>⚠️ خطأ شائع: التسرع في التعميم من حالات قليلة (مغالطة).
+        </div>
+
+        <div style="margin-top: 20px; text-align: center; font-size: 0.85rem; color: #ad7a4a;">
+            🧠 فكر ناقد: الاستقراء أساس التطور العلمي، لكنه يحتاج إلى نقد وفحص دائم.
+        </div>
+    </div>
+    <div style="background: #ffedd5; text-align: center; padding: 12px; font-weight: 500; border-top: 2px solid #ffbc6e;">
+        📚 الدرس السادس: الاستدلال الاستقرائي - ملخص تفاعلي لمادة التفكير الناقد ✨
+    </div>
+</div>
+</body>
+</html>

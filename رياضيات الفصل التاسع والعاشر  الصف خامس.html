@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>اختبار رياضيات تفاعلي - الصف الخامس (الفصل التاسع والعاشر)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Traditional Arabic', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+        }
+        .exam-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+            padding: 25px 30px 40px;
+            border-top: 8px solid #1e6f5c;
+        }
+        h1 {
+            text-align: center;
+            color: #1e6f5c;
+            font-size: 28px;
+            margin-top: 0;
+            border-bottom: 2px solid #289672;
+            display: inline-block;
+            width: auto;
+            margin-bottom: 5px;
+        }
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            background: #f0f3f8;
+            padding: 12px 20px;
+            border-radius: 40px;
+            margin: 20px 0;
+            font-weight: bold;
+            flex-wrap: wrap;
+        }
+        .section {
+            background: #fef9e8;
+            margin: 25px 0;
+            padding: 15px 20px;
+            border-radius: 30px;
+            border-right: 8px solid #289672;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .section h2 {
+            background: #289672;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 40px;
+            color: white;
+            font-size: 1.3rem;
+            margin-top: -28px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .question {
+            margin-bottom: 22px;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #ddd8c5;
+        }
+        .q-text {
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            color: #2c3e2f;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-right: 20px;
+            align-items: center;
+        }
+        .options label {
+            margin-left: 20px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        input, select {
+            margin-left: 6px;
+            padding: 5px;
+            border-radius: 12px;
+            border: 1px solid #bbb;
+        }
+        .fill-input {
+            width: 100px;
+            text-align: center;
+            font-size: 1rem;
+        }
+        hr {
+            margin: 15px 0;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0 20px;
+            flex-wrap: wrap;
+        }
+        button {
+            background: #1e6f5c;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        button:hover {
+            background: #0e5a49;
+            transform: scale(1.02);
+        }
+        #resetBtn {
+            background: #b85c1a;
+        }
+        #resetBtn:hover {
+            background: #9a4510;
+        }
+        .result-box {
+            background: #1e2a2e;
+            color: #ffefcf;
+            padding: 15px;
+            border-radius: 36px;
+            text-align: center;
+            font-size: 1.3rem;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+        .feedback {
+            background: #d9e6db;
+            padding: 12px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #1e4a3b;
+        }
+        .wrong-answer {
+            background: #ffe0cc;
+            border-right: 4px solid #d9534f;
+        }
+        .correct-answer {
+            background: #d4ecdd;
+            border-right: 4px solid #5cb85c;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: gray;
+        }
+        @media (max-width: 650px) {
+            .exam-container {
+                padding: 20px 15px;
+            }
+            .options {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="exam-container">
+    <h1>📐 اختبار الرياضيات التفاعلي</h1>
+    <div style="text-align:center; font-size:1rem;">الصف الخامس – الفصلان التاسع والعاشر (القياس – الكسور)</div>
+    <div class="header-info">
+        <span>⏱ الزمن: 45 دقيقة</span>
+        <span>⭐ الدرجة الكلية: 30 درجة</span>
+        <span>📅 اختبار حقيقي – مدارس السعودية</span>
+    </div>
+
+    <!-- السؤال الأول: اختيار من متعدد -->
+    <div class="section">
+        <h2>أولاً : اختر الإجابة الصحيحة</h2>
+        <div id="mcq-area"></div>
+    </div>
+
+    <!-- ثانياً: أكمل الفراغات -->
+    <div class="section">
+        <h2>ثانياً : أكمل الفراغات</h2>
+        <div id="fill-area"></div>
+    </div>
+
+    <!-- ثالثاً: أسئلة مقالية قصيرة (ترتيب وجمع كسور) -->
+    <div class="section">
+        <h2>ثالثاً : أجب عن الأسئلة</h2>
+        <div id="short-area"></div>
+    </div>
+
+    <!-- رابعاً: مسائل لفظية (فاطمة والمطبخ) -->
+    <div class="section">
+        <h2>رابعاً : المسائل اللفظية</h2>
+        <div id="word-area"></div>
+    </div>
+
+    <!-- خامساً: مقارنة -->
+    <div class="section">
+        <h2>خامساً : قارن بين الكميات</h2>
+        <div id="compare-area"></div>
+    </div>
+
+    <div class="btn-group">
+        <button id="submitBtn">✅ تصحيح الاختبار</button>
+        <button id="resetBtn">🔄 مسح الإجابات</button>
+    </div>
+    <div id="resultDisplay" class="result-box">📌 اضغط على "تصحيح الاختبار" لمعرفة نتيجتك</div>
+    <div id="detailedFeedback" class="feedback"></div>
+    <footer>اختبار تفاعلي – إعداد معلم الرياضيات 🧮</footer>
+</div>
+
+<script>
+    // -------------------------------------------------------------
+    // بيانات الأسئلة والإجابات الصحيحة
+    // -------------------------------------------------------------
+    // اختيار متعدد (5 أسئلة)
+    const mcq = [
+        { text: "الوحدة المناسبة لقياس سعة زجاجة ماء هي ......", options: ["المتر", "اللتر", "الكيلوجرام", "السنتيمتر"], correct: "اللتر", points: 2 },
+        { text: "¼ 3 (ثلاثة وربع) ككسر غير فعلي = ......", options: ["13/4", "4/13", "3/4", "7/4"], correct: "13/4", points: 2 },
+        { text: "محيط مستطيل طوله 8 سم وعرضه 5 سم = ...... سم", options: ["40", "26", "13", "16"], correct: "26", points: 2 },
+        { text: "5/6 + 1/6 = ......", options: ["6/12", "1", "5/6", "1/6"], correct: "1", points: 2 },
+        { text: "2 كجم = ...... جم", options: ["200", "2000", "20", "20000"], correct: "2000", points: 2 }
+    ];
+
+    // إكمال الفراغات (6 فراغات)
+    const fillBlanks = [
+        { text: "4 أمتار = ...... سنتيمتر", correct: "400", points: 1 },
+        { text: "7/3 = ...... (عدد كسري) اكتب بالصيغة: عدد صحيح ثم كسر مثل 1/3 2", correct: "2 1/3", points: 1, normalize: true },
+        { text: "إذا كان ثمن قلم 5.75 ريال، فيكون ثمن قلمين = ...... ريال", correct: "11.5", points: 1, normalizeNum: true },
+        { text: "1/2 من 20 = ......", correct: "10", points: 1 },
+        { text: "مساحة مربع طول ضلعه 6 سم = ...... سم²", correct: "36", points: 1 },
+        { text: "6/8 في أبسط صورة = ...... (على شكل كسر بسط ومقام)", correct: "3/4", points: 1, normalizeFrac: true }
+    ];
+
+    // أسئلة قصيرة (ترتيب ومسألة جمع)
+    const shortProblems = [
+        { text: "رتب الكسور التالية تصاعدياً (من الأصغر إلى الأكبر): ½ – ⅓ – ⅕", correct: "1/5, 1/3, 1/2", points: 4, type: "order" },
+        { text: "اشترى أحمد ¾ كيلو تفاح، واشترى سعيد ½ كيلو تفاح. كم كيلو تفاح اشتروا معاً؟ (اكتب الكسر في أبسط صورة أو عدد كسري)", correct: "5/4", correctMixed: "1 1/4", points: 4, type: "fractionSum" }
+    ];
+
+    // مسائل فاطمة اللفظية (ثلاث فقرات)
+    const wordProblems = [
+        { text: "أ (مساحة المطبخ): طوله 4 أمتار وعرضه 3 أمتار. المساحة = ؟ (م²)", correct: "12", points: 2 },
+        { text: "ب (التكلفة): سعر المتر المربع 15 ريالاً. كم تدفع ثمناً للبلاط؟ (ريال)", correct: "180", points: 2 },
+        { text: "ج (المساحة بعد زيادة العرض إلى 4 م): كم تصبح المساحة الجديدة؟ (م²)", correct: "16", points: 2 }
+    ];
+
+    // المقارنات (4 مقارنات)
+    const compareItems = [
+        { text: "3/4 □ 2/3", correct: ">", points: 1 },
+        { text: "1.5 □ 1.50", correct: "=", points: 1 },
+        { text: "2/5 □ 0.4", correct: "=", points: 1 },
+        { text: "1000 جم □ 1 كجم", correct: "=", points: 1 }
+    ];
+
+    // -------------------------------------------------------------
+    // بناء واجهة الأسئلة
+    // -------------------------------------------------------------
+    function buildExam() {
+        // MCQ
+        let mcqHtml = "";
+        mcq.forEach((q, idx) => {
+            mcqHtml += `<div class="question"><div class="q-text">${idx+1} - ${q.text}</div><div class="options">`;
+            q.options.forEach(opt => {
+                mcqHtml += `<label><input type="radio" name="mcq_${idx}" value="${opt}"> ${opt}</label>`;
+            });
+            mcqHtml += `</div></div>`;
+        });
+        document.getElementById("mcq-area").innerHTML = mcqHtml;
+
+        // Fill blanks
+        let fillHtml = "";
+        fillBlanks.forEach((fb, idx) => {
+            fillHtml += `<div class="question"><div class="q-text">${idx+1} - ${fb.text}</div><input class="fill-input" type="text" id="fill_${idx}" placeholder="اكتب إجابتك هنا"></div>`;
+        });
+        document.getElementById("fill-area").innerHTML = fillHtml;
+
+        // Short problems
+        let shortHtml = "";
+        shortProblems.forEach((sp, idx) => {
+            shortHtml += `<div class="question"><div class="q-text">${idx+1} - ${sp.text}</div><textarea id="short_${idx}" rows="2" cols="50" style="width:100%; border-radius:16px; padding:8px;"></textarea></div>`;
+        });
+        document.getElementById("short-area").innerHTML = shortHtml;
+
+        // Word problems
+        let wordHtml = "";
+        wordProblems.forEach((wp, idx) => {
+            wordHtml += `<div class="question"><div class="q-text">${wp.text}</div><input class="fill-input" type="text" id="word_${idx}" placeholder="الإجابة بالرقم"></div>`;
+        });
+        document.getElementById("word-area").innerHTML = wordHtml;
+
+        // Compare dropdowns
+        let compHtml = "";
+        compareItems.forEach((comp, idx) => {
+            compHtml += `<div class="question"><div class="q-text">${idx+1} - ${comp.text}</div><select id="compare_${idx}">
+                <option value="">-- اختر --</option><option value=">">></option><option value="<"><</option><option value="=">=</option>
+            </select></div>`;
+        });
+        document.getElementById("compare-area").innerHTML = compHtml;
+    }
+
+    // دالة تطبيع الأعداد والكسور للإجابات
+    function normalizeAnswer(answer, typeHint) {
+        let ans = answer.trim().replace(/،/g, ',').replace(/\s+/g, ' ').toLowerCase();
+        // للكسور مثل 2 1/3
+        if (typeHint === 'mixed') {
+            // يحول 2 1/3 إلى 2_1/3 للمقارنة
+            let parts = ans.match(/(\d+)\s+(\d+\/\d+)/);
+            if(parts) return `${parts[1]}_${parts[2]}`;
+            return ans;
+        }
+        if (typeHint === 'fraction') {
+            // إزالة الفراغات 3/4
+            let match = ans.match(/(\d+)\/(\d+)/);
+            if(match) return `${parseInt(match[1])}/${parseInt(match[2])}`;
+            return ans;
+        }
+        // أرقام
+        let num = parseFloat(ans);
+        if(!isNaN(num)) return num;
+        return ans;
+    }
+
+    // تصحيح الاختبار
+    function gradeExam() {
+        let totalScore = 0;
+        let maxTotal = 0;
+        let feedbackHtml = "<strong>📝 تفاصيل الإجابات:</strong><br>";
+
+        // 1. تصحيح MCQ
+        mcq.forEach((q, idx) => {
+            maxTotal += q.points;
+            let selected = document.querySelector(`input[name="mcq_${idx}"]:checked`);
+            let userAnswer = selected ? selected.value : "لم يختر";
+            let isCorrect = (userAnswer === q.correct);
+            if(isCorrect) totalScore += q.points;
+            feedbackHtml += `<div class="${isCorrect ? 'correct-answer' : 'wrong-answer'}" style="padding:5px; margin:5px 0;">❓ س اختيار ${idx+1}: إجابتك → ${userAnswer} (الصحيح: ${q.correct}) → ${isCorrect ? `✅ +${q.points}` : `❌ 0`}</div>`;
+        });
+
+        // 2. Fill blanks
+        for(let i=0; i<fillBlanks.length; i++) {
+            let fb = fillBlanks[i];
+            maxTotal += fb.points;
+            let userVal = document.getElementById(`fill_${i}`).value.trim();
+            let correctAns = fb.correct;
+            let isCorrect = false;
+            if(fb.normalizeNum) {
+                let userNum = parseFloat(userVal);
+                if(!isNaN(userNum) && userNum === parseFloat(correctAns)) isCorrect = true;
+            }
+            else if(fb.normalizeFrac) {
+                let normalizedUser = userVal.replace(/\s/g,'');
+                let normalizedCorrect = correctAns.replace(/\s/g,'');
+                if(normalizedUser === normalizedCorrect) isCorrect = true;
+                else {
+                    // محاولة تقييم 0.75 = 3/4
+                    let userAsNum = parseFloat(userVal);
+                    if(!isNaN(userAsNum) && Math.abs(userAsNum - 0.75)<0.01 && correctAns==="3/4") isCorrect=true;
+                }
+            }
+            else if(fb.normalize) {
+                // مقارنة الأعداد الكسرية اكتب 2 1/3
+                let cleanUser = userVal.replace(/\s+/g,' ');
+                let expected = "2 1/3";
+                if(cleanUser === expected || cleanUser === "2 1/3" || cleanUser === "2 1/3" || cleanUser === "7/3") isCorrect=true;
+                else {
+                    let parts = cleanUser.match(/(\d+)\s+(\d+)\/(\d+)/);
+                    if(parts && parseInt(parts[1])===2 && parts[2]==='1' && parts[3]==='3') isCorrect=true;
+                    else if(cleanUser === "7/3") isCorrect=true;
+                }
+            }
+            else {
+                if(userVal === correctAns) isCorrect = true;
+                else if(!isNaN(parseFloat(userVal)) && parseFloat(userVal) === parseFloat(correctAns)) isCorrect = true; // للمقارنة 11.5
+            }
+            if(isCorrect) totalScore += fb.points;
+            feedbackHtml += `<div class="${isCorrect ? 'correct-answer' : 'wrong-answer'}" style="padding:5px;">📝 إكمال ${i+1}: إجابتك "${userVal}" → الصحيح (${correctAns}) → ${isCorrect ? `✅ +${fb.points}` : `❌ 0`}</div>`;
+        }
+
+        // 3. Short problems (ترتيب وجمع)
+        // سؤال الترتيب
+        let orderUser = document.getElementById("short_0").value.trim().toLowerCase();
+        let orderCorrect = "1/5, 1/3, 1/2";
+        let isOrderCorrect = (orderUser.replace(/\s/g,'') === orderCorrect.replace(/\s/g,'')) || orderUser.includes("1/5") && orderUser.includes("1/3") && orderUser.includes("1/2") && (orderUser.indexOf("1/5") < orderUser.indexOf("1/3"));
+        let orderPoints = shortProblems[0].points;
+        maxTotal += orderPoints;
+        if(isOrderCorrect) totalScore += orderPoints;
+        feedbackHtml += `<div class="${isOrderCorrect ? 'correct-answer' : 'wrong-answer'}">🔢 ترتيب الكسور: إجابتك "${orderUser}" → الصحيح (½, ⅓, ⅕) تصاعدياً: 1/5 , 1/3 , 1/2 → ${isOrderCorrect ? `✅ +${orderPoints}` : `❌ 0`}</div>`;
+        
+        // سؤال جمع الكسور
+        let sumUser = document.getElementById("short_1").value.trim().toLowerCase();
+        let sumCorrectRaw = "5/4";
+        let sumMixed = "1 1/4";
+        let isSumCorrect = (sumUser === sumCorrectRaw) || (sumUser === sumMixed) || (sumUser === "1.25") || (sumUser.replace(/\s/g,'') === "5/4") || (sumUser.replace(/\s/g,'') === "11/4");
+        let sumPoints = shortProblems[1].points;
+        maxTotal += sumPoints;
+        if(isSumCorrect) totalScore += sumPoints;
+        feedbackHtml += `<div class="${isSumCorrect ? 'correct-answer' : 'wrong-answer'}">🧮 جمع الكسور: إجابتك "${sumUser}" → الصحيح 5/4 أو 1 1/4 → ${isSumCorrect ? `✅ +${sumPoints}` : `❌ 0`}</div>`;
+
+        // 4. المسائل اللفظية
+        for(let i=0; i<wordProblems.length; i++) {
+            let wp = wordProblems[i];
+            maxTotal += wp.points;
+            let userAns = document.getElementById(`word_${i}`).value.trim();
+            let correctNum = wp.correct;
+            let isCorrect = (parseFloat(userAns) === parseFloat(correctNum));
+            if(isCorrect) totalScore += wp.points;
+            feedbackHtml += `<div class="${isCorrect ? 'correct-answer' : 'wrong-answer'}">📐 مسألة فاطمة (${String.fromCharCode(97+i)}): إجابتك = ${userAns} → الصحيح ${correctNum} → ${isCorrect ? `✅ +${wp.points}` : `❌ 0`}</div>`;
+        }
+
+        // 5. المقارنات
+        for(let i=0; i<compareItems.length; i++) {
+            let comp = compareItems[i];
+            maxTotal += comp.points;
+            let selected = document.getElementById(`compare_${i}`).value;
+            let isCorrect = (selected === comp.correct);
+            if(isCorrect) totalScore += comp.points;
+            feedbackHtml += `<div class="${isCorrect ? 'correct-answer' : 'wrong-answer'}">⚖️ مقارنة ${i+1}: اخترت (${selected}) الصحيح (${comp.correct}) → ${isCorrect ? `✅ +${comp.points}` : `❌ 0`}</div>`;
+        }
+
+        let percent = (totalScore / maxTotal * 100).toFixed(1);
+        let gradeStatus = totalScore >= (maxTotal*0.5) ? "🎉 ناجح / ممتاز" : "📖 يحتاج مراجعة";
+        document.getElementById("resultDisplay").innerHTML = `⭐ نتيجتك: ${totalScore} من ${maxTotal} (${percent}%) ⭐<br> ${gradeStatus}`;
+        document.getElementById("detailedFeedback").innerHTML = feedbackHtml;
+    }
+
+    function resetExam() {
+        // مسح الراديوات
+        for(let i=0; i<mcq.length; i++) {
+            let radios = document.querySelectorAll(`input[name="mcq_${i}"]`);
+            radios.forEach(r => r.checked = false);
+        }
+        // مسح الحقول
+        for(let i=0; i<fillBlanks.length; i++) document.getElementById(`fill_${i}`).value = "";
+        document.getElementById("short_0").value = "";
+        document.getElementById("short_1").value = "";
+        for(let i=0; i<wordProblems.length; i++) document.getElementById(`word_${i}`).value = "";
+        for(let i=0; i<compareItems.length; i++) document.getElementById(`compare_${i}`).value = "";
+        document.getElementById("resultDisplay").innerHTML = "📌 اضغط على 'تصحيح الاختبار' لمعرفة نتيجتك";
+        document.getElementById("detailedFeedback").innerHTML = "";
+    }
+
+    buildExam();
+    document.getElementById("submitBtn").addEventListener("click", gradeExam);
+    document.getElementById("resetBtn").addEventListener("click", resetExam);
+</script>
+</body>
+</html>

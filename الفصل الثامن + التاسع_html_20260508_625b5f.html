@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>اختبار تفاعلي - رياضيات سادس | الفصل الثامن والتاسع: الكسور والنسب والتطبيقات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(125deg, #f0f7ff 0%, #dae9f4 100%);
+            font-family: 'Segoe UI', 'Tahoma', 'Cairo', 'Tajawal', sans-serif;
+            padding: 40px 20px;
+            color: #1a2c3e;
+            min-height: 100vh;
+        }
+
+        /* الحاوية الرئيسية */
+        .exam-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 56px;
+            box-shadow: 0 30px 55px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,255,240,0.8);
+            backdrop-filter: blur(0px);
+        }
+
+        /* رأس الاختبار */
+        .exam-header {
+            background: linear-gradient(135deg, #0b3b5f, #1b5a6e);
+            padding: 30px 40px 28px;
+            color: #fff7e8;
+            border-bottom: 6px solid #f4d03f;
+            position: relative;
+        }
+
+        .title-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .exam-badge {
+            background: #f4d03f;
+            color: #0b3b5f;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 12px 0 8px;
+            display: inline-block;
+            background: rgba(255,255,210,0.2);
+            padding: 0 24px;
+            border-radius: 60px;
+        }
+
+        .student-info-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            margin-top: 25px;
+            background: rgba(0,0,0,0.2);
+            padding: 14px 25px;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+
+        .info-line {
+            border-bottom: 2px dashed #ffecb3;
+            min-width: 160px;
+            display: inline-block;
+            margin-right: 12px;
+            color: #fff1b5;
+        }
+
+        /* منطقة النتائج والمؤقت */
+        .score-timer-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fef7e0;
+            margin: 20px 35px 0 35px;
+            padding: 12px 28px;
+            border-radius: 60px;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        .score-box {
+            background: #1f5e6e;
+            color: white;
+            padding: 5px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .timer-box {
+            background: #2c3e50;
+            color: #f4d03f;
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-family: monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .action-btn.primary {
+            background: #0b5e6b;
+            color: white;
+        }
+
+        .action-btn.warning {
+            background: #f4d03f;
+            color: #2c3e50;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(0.96);
+        }
+
+        /* محتوى الأسئلة */
+        .questions-area {
+            padding: 35px 45px 55px;
+        }
+
+        /* تصميم البطاقات */
+        .question-card {
+            background: #ffffff;
+            border-radius: 44px;
+            margin-bottom: 35px;
+            padding: 20px 30px;
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border-right: 12px solid #f4d03f;
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .q-header {
+            display: flex;
+            align-items: baseline;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .q-num {
+            background: #0b3b5f;
+            color: white;
+            border-radius: 50px;
+            padding: 5px 18px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .q-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f4e6e;
+        }
+
+        .options {
+            margin-right: 25px;
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #f8fafc;
+            padding: 8px 20px;
+            border-radius: 60px;
+            transition: 0.1s;
+        }
+
+        .option-row:hover {
+            background: #eef3fc;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            transform: scale(1.1);
+            margin-left: 8px;
+        }
+
+        .feedback-icon {
+            margin-right: 15px;
+            font-size: 1rem;
+            display: inline-block;
+        }
+
+        .correct-feedback {
+            color: #15803d;
+            background: #e0f2e9;
+            border-radius: 30px;
+            padding: 2px 16px;
+        }
+
+        .wrong-feedback {
+            color: #b91c1c;
+            background: #ffe6e6;
+            border-radius: 30px;
+            padding: 2px 16px;
+        }
+
+        .input-number {
+            width: 110px;
+            padding: 8px 15px;
+            border-radius: 50px;
+            border: 2px solid #cbdbe2;
+            font-size: 1rem;
+            font-family: inherit;
+            text-align: center;
+        }
+
+        hr {
+            margin: 12px 0;
+            border-color: #e2edf2;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); background-color: #fff2cf; }
+            100% { transform: scale(1); }
+        }
+
+        .highlight {
+            animation: pulse 0.4s ease;
+        }
+
+        footer {
+            background: #eaf4f7;
+            text-align: center;
+            padding: 18px;
+            font-size: 0.85rem;
+            color: #2b5b6e;
+            border-top: 1px solid #cee0e8;
+        }
+
+        @media (max-width: 750px) {
+            .questions-area { padding: 20px 18px; }
+            .question-card { padding: 15px 18px; }
+            .q-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="exam-container">
+    <div class="exam-header">
+        <div class="title-section">
+            <div class="exam-badge">📐 اختبار تحصيلي - رياضيات متميز</div>
+            <div class="exam-badge" style="background:#FFB347;">🌟 الفصل الثامن + التاسع</div>
+        </div>
+        <h1>⚡ اختبار الكسور والنسب والتناسب ⚡</h1>
+        <div class="student-info-panel">
+            <div><span>👤 اسم الطالب/ الطالبة :</span> <span class="info-line" contenteditable="true" style="min-width: 170px;">__________</span></div>
+            <div><span>📅 التاريخ :</span> <span class="info-line" contenteditable="true">____ / ____ / 1446</span></div>
+            <div><span>🏫 الصف : السادس الابتدائي</span></div>
+        </div>
+    </div>
+
+    <div class="score-timer-area">
+        <div class="score-box">⭐ درجتك: <span id="totalScoreDisplay">0</span> / <span id="totalPossible">0</span></div>
+        <div class="timer-box">⏱️ <span id="timerDisplay">30:00</span></div>
+        <div class="action-buttons">
+            <button class="action-btn primary" id="submitBtn">✔️ تصحيح الاختبار</button>
+            <button class="action-btn warning" id="resetExamBtn">🔄 إعادة المحاولة</button>
+            <button class="action-btn" id="showKeyBtn">🔑 عرض الإجابات النموذجية</button>
+        </div>
+    </div>
+
+    <div class="questions-area" id="questionsArea">
+        <!-- سيتم إنشاء الأسئلة عبر JS (لضمان صحة البيانات) -->
+    </div>
+    <footer>✅ اختبار الكسور (المقارنة، العمليات) + النسبة والتناسب – إجاباتك تُصحح فوراً مع التغذية التفصيلية ✨</footer>
+</div>
+
+<script>
+    // تعريف الأسئلة  (الفصل الثامن: الكسور، الفصل التاسع: النسبة والتناسب)
+    const questions = [
+        { // 1
+            type: "single", text: "أي الكسور التالية يُكافئ الكسر 3/5 ؟",
+            options: ["6/10", "4/9", "9/15", "12/25"],
+            correct: ["6/10","9/15"],
+            isMulti: true,   // اختيار متعدد (أكثر من إجابة صحيحة)
+            points: 2,
+            explanation: "3/5 = 6/10 = 9/15"
+        },
+        { // 2
+            type: "single", text: "أوجد ناتج : 1/4 + 2/3 = ? (في أبسط صورة)",
+            options: ["3/7", "11/12", "5/12", "2/3"],
+            correct: ["11/12"],
+            isMulti: false,
+            points: 2,
+            explanation: "1/4 = 3/12 , 2/3 = 8/12 , المجموع 11/12"
+        },
+        { // 3
+            type: "single", text: "ما ناتج ضرب 2/3 × 4/5 ؟",
+            options: ["8/15", "6/8", "10/12", "5/12"],
+            correct: ["8/15"],
+            isMulti: false,
+            points: 2,
+            explanation: "ضرب البسط 2×4=8 والمقام 3×5=15"
+        },
+        { // 4  (نسبة)
+            type: "single", text: "في فصل دراسي عدد الطلاب 30 طالباً، نسبة الإناث إلى الذكور 2:3 . كم عدد الإناث؟",
+            options: ["10", "12", "15", "18"],
+            correct: ["12"],
+            isMulti: false,
+            points: 2,
+            explanation: "مجموع الأجزاء 5 ، الإناث = (2/5)×30 = 12"
+        },
+        { // 5  (تناسب)
+            type: "numeric", text: "إذا كانت 3 أقلام ثمنها 9 ريالات، فما ثمن 7 أقلام بنفس السعر؟ (اكتب العدد فقط)",
+            numericAnswer: 21,
+            points: 2,
+            explanation: "سعر القلم = 3 ريالات ، 7 × 3 = 21 ريالاً"
+        },
+        { // 6  مقارنة كسور
+            type: "single", text: "أي الكسرين أكبر: 5/8 أم 3/5 ؟",
+            options: ["5/8 أكبر", "3/5 أكبر", "متساويان"],
+            correct: ["5/8 أكبر"],
+            isMulti: false,
+            points: 2,
+            explanation: "توحيد المقام: 5/8 = 25/40 , 3/5 = 24/40 , إذاً 5/8 > 3/5"
+        },
+        { // 7  مسألة قسمة كسور
+            type: "single", text: "ناتج 3/4 ÷ 1/2 = ?",
+            options: ["3/2", "3/8", "1/2", "1/4"],
+            correct: ["3/2"],
+            isMulti: false,
+            points: 2,
+            explanation: "3/4 × 2/1 = 6/4 = 3/2"
+        },
+        { // 8  نسبة ومسألة تناسب (نسبة مئوية)
+            type: "single", text: "إذا كان 40% من عدد ما يساوي 20، فما العدد؟",
+            options: ["30", "50", "60", "80"],
+            correct: ["50"],
+            isMulti: false,
+            points: 2,
+            explanation: "40% × س = 20 ⇒ س = 20 ÷ 0.4 = 50"
+        },
+        { // 9  كسور عشرية
+            type: "single", text: "الكسر 7/8 يساوي كم كعدد عشري؟",
+            options: ["0.875", "0.75", "0.825", "0.925"],
+            correct: ["0.875"],
+            isMulti: false,
+            points: 2,
+            explanation: "7 ÷ 8 = 0.875"
+        },
+        { // 10  مسألة تناسب غير مباشر
+            type: "numeric", text: "يقطع أحمد 12 كم في 3 ساعات. كم يقطع في 5 ساعات إذا استمر بنفس السرعة؟ (اكتب عدد الكيلومترات)",
+            numericAnswer: 20,
+            points: 2,
+            explanation: "السرعة = 4 كم/س ، المسافة = 4×5 = 20 كم"
+        }
+    ];
+
+    let totalPointsValue = 0;
+    questions.forEach(q => { totalPointsValue += q.points; });
+    document.getElementById("totalPossible").innerText = totalPointsValue;
+
+    let timerInterval = null;
+    let timeSeconds = 30 * 60; // 30 دقيقة
+    let examSubmitted = false;
+
+    function formatTime(sec) {
+        let mins = Math.floor(sec / 60);
+        let remainSec = sec % 60;
+        return `${mins.toString().padStart(2,'0')}:${remainSec.toString().padStart(2,'0')}`;
+    }
+
+    function startTimer() {
+        if(timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if(!examSubmitted && timeSeconds > 0){
+                timeSeconds--;
+                document.getElementById("timerDisplay").innerText = formatTime(timeSeconds);
+                if(timeSeconds === 0){
+                    clearInterval(timerInterval);
+                    alert("⏰ انتهى الوقت! سيتم تصحيح الاختبار تلقائياً.");
+                    submitExam();
+                }
+            } else if(timeSeconds <= 0){
+                clearInterval(timerInterval);
+            }
+        }, 1000);
+    }
+
+    function generateExamHTML() {
+        let html = '';
+        questions.forEach((q, idx) => {
+            let cardId = `qCard_${idx}`;
+            if(q.type === "single" && !q.isMulti) {
+                // اختيار من متعدد (单选)
+                html += `<div class="question-card" id="${cardId}">
+                            <div class="q-header"><span class="q-num">سؤال ${idx+1}</span><span class="q-text">${q.text}</span></div>
+                            <div class="options" id="options_${idx}">`;
+                q.options.forEach((opt, optIdx) => {
+                    html += `<div class="option-row"><label><input type="radio" name="q${idx}" value="${opt}"> ${opt}</label></div>`;
+                });
+                html += `</div><div class="feedback-icon" id="fb_${idx}"></div><hr><small>${q.points} درجة</small></div>`;
+            }
+            else if(q.type === "single" && q.isMulti === true) {
+                // اختيار متعدد (أكثر من إجابة صحيحة)
+                html += `<div class="question-card" id="${cardId}">
+                            <div class="q-header"><span class="q-num">سؤال ${idx+1}</span><span class="q-text">${q.text} (اختر جميع الإجابات الصحيحة)</span></div>
+                            <div class="options" id="options_${idx}">`;
+                q.options.forEach((opt, optIdx) => {
+                    html += `<div class="option-row"><label><input type="checkbox" name="q${idx}" value="${opt}"> ${opt}</label></div>`;
+                });
+                html += `</div><div class="feedback-icon" id="fb_${idx}"></div><hr><small>${q.points} درجة</small></div>`;
+            }
+            else if(q.type === "numeric") {
+                html += `<div class="question-card" id="${cardId}">
+                            <div class="q-header"><span class="q-num">سؤال ${idx+1}</span><span class="q-text">${q.text}</span></div>
+                            <div class="options"><input type="number" id="num_${idx}" class="input-number" placeholder="أدخل الرقم ..."></div>
+                            <div class="feedback-icon" id="fb_${idx}"></div><hr><small>${q.points} درجة</small></div>`;
+            }
+        });
+        document.getElementById("questionsArea").innerHTML = html;
+    }
+
+    // حساب النتيجة بالكامل
+    function computeScore() {
+        let totalScore = 0;
+        for(let i=0; i<questions.length; i++) {
+            const q = questions[i];
+            let isCorrect = false;
+            if(q.type === "single" && !q.isMulti) {
+                const selectedRadio = document.querySelector(`input[name="q${i}"]:checked`);
+                if(selectedRadio) {
+                    const userVal = selectedRadio.value;
+                    if(q.correct.includes(userVal)) isCorrect = true;
+                }
+            } 
+            else if(q.type === "single" && q.isMulti === true) {
+                // اختيار متعدد : يجب أن تكون الإجابات المحددة تطابق تماما مجموعة الصحيح
+                const checkboxes = document.querySelectorAll(`input[name="q${i}"]`);
+                let selectedValues = [];
+                checkboxes.forEach(cb => { if(cb.checked) selectedValues.push(cb.value); });
+                // مقارنة المصفوفات بغض النظر عن الترتيب
+                const correctSorted = [...q.correct].sort();
+                const selectedSorted = [...selectedValues].sort();
+                if(JSON.stringify(correctSorted) === JSON.stringify(selectedSorted) && correctSorted.length === selectedSorted.length) {
+                    isCorrect = true;
+                }
+            } 
+            else if(q.type === "numeric") {
+                const inputEl = document.getElementById(`num_${i}`);
+                if(inputEl) {
+                    let userNum = parseFloat(inputEl.value);
+                    if(!isNaN(userNum) && userNum === q.numericAnswer) isCorrect = true;
+                }
+            }
+
+            if(isCorrect) {
+                totalScore += q.points;
+            }
+            // عرض التغذية الراجعة
+            const fbSpan = document.getElementById(`fb_${i}`);
+            if(fbSpan) {
+                if(isCorrect) {
+                    fbSpan.innerHTML = `✅ صحيح! ${q.explanation ? q.explanation : ''}`;
+                    fbSpan.className = "feedback-icon correct-feedback";
+                } else {
+                    let correctAnswerText = "";
+                    if(q.type === "numeric") correctAnswerText = `الإجابة الصحيحة: ${q.numericAnswer}`;
+                    else if(q.correct.length === 1) correctAnswerText = `الإجابة الصحيحة: ${q.correct[0]}`;
+                    else correctAnswerText = `الإجابات الصحيحة: ${q.correct.join(" أو ")}`;
+                    fbSpan.innerHTML = `❌ خطأ. ${correctAnswerText} - ${q.explanation || ''}`;
+                    fbSpan.className = "feedback-icon wrong-feedback";
+                }
+            }
+        }
+        return totalScore;
+    }
+
+    function submitExam() {
+        if(examSubmitted) return;
+        examSubmitted = true;
+        if(timerInterval) clearInterval(timerInterval);
+        let earned = computeScore();
+        document.getElementById("totalScoreDisplay").innerText = earned;
+        // إضافة تأثير إضافي
+        const container = document.querySelector(".exam-container");
+        container.style.boxShadow = "0 0 0 3px #f4d03f";
+        setTimeout(()=>{ container.style.boxShadow = ""; }, 600);
+        // عرض رسالة التهنئة
+        const msg = earned === totalPointsValue ? "🎉 ممتاز! إتقان رائع في الفصلين الثامن والتاسع! 🎉" : `✔️ انتهى التصحيح. حصلت على ${earned} من ${totalPointsValue}. راجع الإجابات الخاطئة وحاول مجدداً.`;
+        alert(msg);
+    }
+
+    function resetExam() {
+        examSubmitted = false;
+        // إعادة ضبط الوقت
+        timeSeconds = 30 * 60;
+        document.getElementById("timerDisplay").innerText = formatTime(timeSeconds);
+        if(timerInterval) clearInterval(timerInterval);
+        startTimer();
+        // إعادة تعيين كل المدخلات
+        for(let i=0; i<questions.length; i++) {
+            const q = questions[i];
+            if(q.type === "single") {
+                const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                radios.forEach(r => { if(r.type === "radio") r.checked = false; if(r.type === "checkbox") r.checked = false; });
+            } else if(q.type === "numeric") {
+                const inp = document.getElementById(`num_${i}`);
+                if(inp) inp.value = "";
+            }
+            const fbSpan = document.getElementById(`fb_${i}`);
+            if(fbSpan) fbSpan.innerHTML = "";
+        }
+        document.getElementById("totalScoreDisplay").innerText = "0";
+        // إزالة تأثيرات الألوان
+        const allCards = document.querySelectorAll(".question-card");
+        allCards.forEach(card => card.classList.remove("highlight"));
+    }
+
+    function showModelAnswers() {
+        // ملء الإجابات الصحيحة بدون تصحيح تلقائي، لكن يملأ الحقول ليستعين بها الطالب
+        for(let i=0; i<questions.length; i++) {
+            const q = questions[i];
+            if(q.type === "single" && !q.isMulti) {
+                const correctVal = q.correct[0];
+                const radioToSelect = document.querySelector(`input[name="q${i}"][value="${correctVal}"]`);
+                if(radioToSelect) radioToSelect.checked = true;
+            }
+            else if(q.type === "single" && q.isMulti === true) {
+                // لتحديد جميع الإجابات الصحيحة
+                const checkboxes = document.querySelectorAll(`input[name="q${i}"]`);
+                checkboxes.forEach(cb => {
+                    if(q.correct.includes(cb.value)) cb.checked = true;
+                    else cb.checked = false;
+                });
+            }
+            else if(q.type === "numeric") {
+                const inp = document.getElementById(`num_${i}`);
+                if(inp) inp.value = q.numericAnswer;
+            }
+        }
+        // لا نحتاج لتصحيح تلقائي، ولكن نعطي تنبيه
+        alert("📘 تم تعبئة الإجابات النموذجية. يمكنك الآن الضغط على 'تصحيح الاختبار' لتقييم إجاباتك أو تعديلها.");
+        // إعادة تعيين حالة التصحيح السابقة لتجنب الخلط
+        examSubmitted = false;
+        document.getElementById("totalScoreDisplay").innerText = "0";
+        // امسح رسائل التغذية الراجعة
+        for(let i=0; i<questions.length; i++) {
+            const fbSpan = document.getElementById(`fb_${i}`);
+            if(fbSpan) fbSpan.innerHTML = "";
+        }
+    }
+
+    // إضافة تأثيرات حركية عند التصحيح
+    document.addEventListener("DOMContentLoaded", () => {
+        generateExamHTML();
+        startTimer();
+        document.getElementById("submitBtn").addEventListener("click", () => {
+            if(!examSubmitted) submitExam();
+            else alert("تم التصحيح مسبقاً، استخدم زر إعادة المحاولة للاختبار من جديد");
+        });
+        document.getElementById("resetExamBtn").addEventListener("click", () => {
+            resetExam();
+            // إعادة إنشاء التغذية الراجعة بلطف
+            for(let i=0; i<questions.length; i++) {
+                const fbSpan = document.getElementById(`fb_${i}`);
+                if(fbSpan) fbSpan.innerHTML = "";
+            }
+            // إزالة حالة التصحيح
+            examSubmitted = false;
+            document.getElementById("totalScoreDisplay").innerText = "0";
+            // إعادة تظليل بسيط للبطاقات
+            const cards = document.querySelectorAll(".question-card");
+            cards.forEach(card => card.classList.add("highlight"));
+            setTimeout(() => cards.forEach(c => c.classList.remove("highlight")), 500);
+        });
+        document.getElementById("showKeyBtn").addEventListener("click", () => {
+            if(confirm("سيتم تعبئة الإجابات الصحيحة بالكامل (للمراجعة). هل تريد المتابعة؟")) {
+                showModelAnswers();
+            }
+        });
+    });
+</script>
+</body>
+</html>
